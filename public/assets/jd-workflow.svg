@@ -1,0 +1,39 @@
+<svg width="1200" height="720" viewBox="0 0 1200 720" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect width="1200" height="720" rx="32" fill="#12100E"/>
+  <text x="64" y="78" fill="#EDE6DB" font-size="24" font-family="Arial">JD Match Assistant</text>
+  <text x="64" y="108" fill="#9E9386" font-size="14" font-family="Arial">From noise to explainable application strategy</text>
+  <g>
+    <rect x="64" y="260" width="188" height="148" rx="22" fill="#171411" stroke="#4A4036"/>
+    <text x="92" y="302" fill="#B79A72" font-size="13" font-family="Arial">01</text>
+    <text x="92" y="338" fill="#EDE6DB" font-size="20" font-family="Arial">Hard filters</text>
+    <text x="92" y="372" fill="#9E9386" font-size="15" font-family="Arial">city / degree / timing</text>
+  </g>
+  <g>
+    <rect x="294" y="260" width="188" height="148" rx="22" fill="#171411" stroke="#4A4036"/>
+    <text x="322" y="302" fill="#B79A72" font-size="13" font-family="Arial">02</text>
+    <text x="322" y="338" fill="#EDE6DB" font-size="20" font-family="Arial">Six-axis score</text>
+    <text x="322" y="372" fill="#9E9386" font-size="15" font-family="Arial">fit / moat / return</text>
+  </g>
+  <g>
+    <rect x="524" y="260" width="188" height="148" rx="22" fill="#171411" stroke="#4A4036"/>
+    <text x="552" y="302" fill="#B79A72" font-size="13" font-family="Arial">03</text>
+    <text x="552" y="338" fill="#EDE6DB" font-size="20" font-family="Arial">Ranking</text>
+    <text x="552" y="372" fill="#9E9386" font-size="15" font-family="Arial">cross-source compare</text>
+  </g>
+  <g>
+    <rect x="754" y="260" width="188" height="148" rx="22" fill="#171411" stroke="#4A4036"/>
+    <text x="782" y="302" fill="#B79A72" font-size="13" font-family="Arial">04</text>
+    <text x="782" y="338" fill="#EDE6DB" font-size="20" font-family="Arial">Application plan</text>
+    <text x="782" y="372" fill="#9E9386" font-size="15" font-family="Arial">next best action</text>
+  </g>
+  <g>
+    <rect x="984" y="260" width="152" height="148" rx="22" fill="#211A14" stroke="#8A7556"/>
+    <text x="1012" y="302" fill="#B79A72" font-size="13" font-family="Arial">OUTPUT</text>
+    <text x="1012" y="338" fill="#EDE6DB" font-size="20" font-family="Arial">30+</text>
+    <text x="1012" y="372" fill="#9E9386" font-size="15" font-family="Arial">plans</text>
+  </g>
+  <path d="M252 334H282" stroke="#8A7556" stroke-width="2"/>
+  <path d="M482 334H512" stroke="#8A7556" stroke-width="2"/>
+  <path d="M712 334H742" stroke="#8A7556" stroke-width="2"/>
+  <path d="M942 334H972" stroke="#8A7556" stroke-width="2"/>
+</svg>

@@ -1,0 +1,8 @@
+node_modules/
+dist/
+.DS_Store
+resume_render/
+pets/
+create_resume.py
+create_resume_pdf.py
+*.log

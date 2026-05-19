@@ -1,0 +1,43 @@
+<svg width="1200" height="720" viewBox="0 0 1200 720" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect width="1200" height="720" rx="32" fill="#12100E"/>
+  <rect x="28" y="28" width="1144" height="664" rx="24" stroke="#3C342C"/>
+  <text x="64" y="78" fill="#EDE6DB" font-size="24" font-family="Arial">Fund Decision Coach</text>
+  <text x="64" y="108" fill="#9E9386" font-size="14" font-family="Arial">Decision support, not delegated decision-making</text>
+  <rect x="64" y="156" width="228" height="408" rx="22" fill="#171411" stroke="#4A4036"/>
+  <text x="92" y="194" fill="#B79A72" font-size="13" font-family="Arial">INPUT</text>
+  <text x="92" y="242" fill="#EDE6DB" font-size="18" font-family="Arial">Holdings</text>
+  <text x="92" y="286" fill="#EDE6DB" font-size="18" font-family="Arial">Market data</text>
+  <text x="92" y="330" fill="#EDE6DB" font-size="18" font-family="Arial">User behavior</text>
+  <text x="92" y="374" fill="#EDE6DB" font-size="18" font-family="Arial">Fund universe</text>
+  <line x1="324" y1="360" x2="408" y2="360" stroke="#8A7556" stroke-width="2"/>
+  <circle cx="366" cy="360" r="5" fill="#B79A72"/>
+  <rect x="420" y="156" width="360" height="408" rx="22" fill="#171411" stroke="#4A4036"/>
+  <text x="448" y="194" fill="#B79A72" font-size="13" font-family="Arial">CORE MODULES</text>
+  <g>
+    <rect x="448" y="224" width="304" height="54" rx="16" fill="#221C17"/>
+    <text x="470" y="257" fill="#EDE6DB" font-size="18" font-family="Arial">Portfolio diagnosis</text>
+  </g>
+  <g>
+    <rect x="448" y="292" width="304" height="54" rx="16" fill="#221C17"/>
+    <text x="470" y="325" fill="#EDE6DB" font-size="18" font-family="Arial">Daily briefing</text>
+  </g>
+  <g>
+    <rect x="448" y="360" width="304" height="54" rx="16" fill="#221C17"/>
+    <text x="470" y="393" fill="#EDE6DB" font-size="18" font-family="Arial">Scenario simulation</text>
+  </g>
+  <g>
+    <rect x="448" y="428" width="304" height="54" rx="16" fill="#221C17"/>
+    <text x="470" y="461" fill="#EDE6DB" font-size="18" font-family="Arial">Bias detection</text>
+  </g>
+  <line x1="792" y1="360" x2="876" y2="360" stroke="#8A7556" stroke-width="2"/>
+  <circle cx="834" cy="360" r="5" fill="#B79A72"/>
+  <rect x="888" y="156" width="248" height="408" rx="22" fill="#171411" stroke="#4A4036"/>
+  <text x="916" y="194" fill="#B79A72" font-size="13" font-family="Arial">OUTPUT</text>
+  <text x="916" y="242" fill="#EDE6DB" font-size="18" font-family="Arial">Clearer judgment</text>
+  <text x="916" y="286" fill="#EDE6DB" font-size="18" font-family="Arial">Risk awareness</text>
+  <text x="916" y="330" fill="#EDE6DB" font-size="18" font-family="Arial">Behavior guardrails</text>
+  <rect x="916" y="414" width="192" height="112" rx="18" fill="#211A14" stroke="#8A7556"/>
+  <text x="940" y="449" fill="#B79A72" font-size="13" font-family="Arial">BOUNDARY</text>
+  <text x="940" y="482" fill="#EDE6DB" font-size="16" font-family="Arial">No recommendations</text>
+  <text x="940" y="508" fill="#EDE6DB" font-size="16" font-family="Arial">No predictions</text>
+</svg>

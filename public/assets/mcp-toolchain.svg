@@ -1,0 +1,25 @@
+<svg width="1200" height="720" viewBox="0 0 1200 720" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect width="1200" height="720" rx="32" fill="#12100E"/>
+  <text x="64" y="78" fill="#EDE6DB" font-size="24" font-family="Arial">MCP Toolchain</text>
+  <text x="64" y="108" fill="#9E9386" font-size="14" font-family="Arial">Useful agents are built from missing links</text>
+  <rect x="70" y="212" width="250" height="296" rx="24" fill="#171411" stroke="#4A4036"/>
+  <text x="98" y="252" fill="#B79A72" font-size="13" font-family="Arial">PAIN POINTS</text>
+  <text x="98" y="306" fill="#EDE6DB" font-size="19" font-family="Arial">No web search</text>
+  <text x="98" y="356" fill="#EDE6DB" font-size="19" font-family="Arial">No rendered scraping</text>
+  <text x="98" y="406" fill="#EDE6DB" font-size="19" font-family="Arial">No aggregation</text>
+  <line x1="350" y1="360" x2="430" y2="360" stroke="#8A7556" stroke-width="2"/>
+  <rect x="446" y="180" width="308" height="360" rx="24" fill="#171411" stroke="#4A4036"/>
+  <text x="474" y="220" fill="#B79A72" font-size="13" font-family="Arial">TOOLS I BUILT</text>
+  <rect x="474" y="252" width="252" height="56" rx="16" fill="#221C17"/>
+  <text x="496" y="286" fill="#EDE6DB" font-size="18" font-family="Arial">Web Search MCP</text>
+  <rect x="474" y="326" width="252" height="56" rx="16" fill="#221C17"/>
+  <text x="496" y="360" fill="#EDE6DB" font-size="18" font-family="Arial">Job Search Engine</text>
+  <rect x="474" y="400" width="252" height="56" rx="16" fill="#221C17"/>
+  <text x="496" y="434" fill="#EDE6DB" font-size="18" font-family="Arial">Setup Automator</text>
+  <line x1="770" y1="360" x2="850" y2="360" stroke="#8A7556" stroke-width="2"/>
+  <rect x="866" y="212" width="264" height="296" rx="24" fill="#211A14" stroke="#8A7556"/>
+  <text x="894" y="252" fill="#B79A72" font-size="13" font-family="Arial">RESULT</text>
+  <text x="894" y="306" fill="#EDE6DB" font-size="19" font-family="Arial">More capable agents</text>
+  <text x="894" y="356" fill="#EDE6DB" font-size="19" font-family="Arial">Less friction</text>
+  <text x="894" y="406" fill="#EDE6DB" font-size="19" font-family="Arial">Open-source proof</text>
+</svg>
