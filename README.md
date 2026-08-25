@@ -1,13 +1,15 @@
-# Personal Homepage
+# Long Yujie — Esports Brand Operations Portfolio
 
-A bilingual, image-led one-page portfolio built with React + Vite.
+A bilingual React + Vite portfolio focused on League of Legends esports brand operations, Japan-facing marketing, and applied AI workflows.
 
-## Replace these assets
-- `public/resume.pdf` — your real resume PDF
-- Hero initials block in `src/main.jsx` — replace with a real avatar image when available
-- Project copy and links in `src/main.jsx`
-- Contact links in `src/main.jsx`
-- Generated visuals in `public/assets/` if you later want a different art direction
+## Core evidence
+- 8,000+ hours of League of Legends and Master solo / duo rank
+- ACROBiosystems Japan marketing operations
+- AI Hot Tracker live market-intelligence product
+- Soli original AIGC desktop-pet release
+- Campus event and sponsorship execution
+
+The visual language references competitive-game maps and signal dashboards without using official game logos, character art, or tournament assets.
 
 ## Run locally
 ```bash

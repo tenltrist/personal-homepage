@@ -1,467 +1,281 @@
-import React, { useMemo, useState } from 'react'
+import React, { useEffect, useMemo, useState } from 'react'
 import { createRoot } from 'react-dom/client'
 import './styles.css'
 
-const contacts = [
-  { label: 'Email', href: 'mailto:tenltrist@outlook.com' },
-  { label: 'Website', href: 'https://tenltrist.github.io/personal-homepage/' },
-  { label: 'GitHub', href: 'https://github.com/tenltrist' },
-  { label: 'Phone', href: 'tel:+8617607065236' },
-]
+const links = {
+  email: 'mailto:tenltrist@outlook.com',
+  phone: 'tel:+8617607065236',
+  github: 'https://github.com/tenltrist',
+  tracker: 'https://tenltrist.github.io/acro-ai-hot-tracker/web/',
+  soli: 'https://github.com/tenltrist/codex-pet-soli',
+}
 
 const content = {
   zh: {
-    nav: ['关于我', '复合优势', '作品集', '经历证据', '能力', '联系'],
+    pageTitle: '龙裕杰｜英雄联盟电竞品牌运营 × AI',
+    nav: [['为什么是我', '#fit'], ['案例', '#cases'], ['LPL 方案', '#lpl-plan'], ['我怎么做事', '#character'], ['经历', '#timeline'], ['联系', '#contact']],
+    language: 'EN',
+    resume: '下载 LPL 定向简历',
     hero: {
-      eyebrow: 'LONG YUJIE / 龙裕杰',
-      title: `我不把 AI 当标签。\n我把它做成自己手里的能力。`,
-      signature: 'AI 产品实践者 / Agent Native Builder / 中日双语候选人',
-      intro:
-        '神户大学经济学硕士在读。我的主页不是一份压缩简历，而是一组真实做过的 AI 产品实践：从 Agent、数据标准、工作流，到金融、游戏、日本语境里的用户理解。',
-      meta: ['AI 产品作品集', 'Agent / Workflow', '中日双语', '2026 暑期实习'],
-      primary: '看作品集',
-      secondary: '下载简历',
-    },
-    about: {
-      title: '我怎么做事',
-      body:
-        '我不是先学完术语再开始行动的人。很多时候，我先把东西做出来，后来才发现那叫 Multi-Agent、A2A、Workflow。对我来说，方法不是装饰认知的，是把复杂问题拆成能被自己掌握、能被复盘、能持续迭代的系统。',
-      note:
-        '所以这个网站不只写“我会什么”，而是展示我如何从真实问题出发，定义理想态、搭工具、做评估，并把 AI 放进人的具体场景里。',
-      stats: [
-        ['4', '长期运行的 AI 角色'],
-        ['80+', 'JD 的 AI 匹配评估'],
-        ['50+', '金融 AI 项目调研'],
-        ['3', '语工作与表达能力'],
-      ],
+      eyebrow: 'LONG YUJIE / 龙裕杰 · ESPORTS BRAND OPERATIONS',
+      title: '我从 S3 玩到\n超凡大师。',
+      statement: '现在，我想把 8,000 小时的玩家理解，做成 LPL 的品牌影响力。',
+      intro: '我不是因为想进电竞，才开始理解英雄联盟；也不只把 AI 写在技能栏。十余年玩家体验、日本市场运营与一套真实运行的 AI 情报产品，让我能同时看见玩家情绪、内容机会和执行细节。',
+      primary: '看我能带来的价值',
+      metrics: [['8,000+', '英雄联盟小时'], ['MASTER', '单双排超凡大师'], ['S3—NOW', '持续玩家'], ['4 YEARS', '日本生活与工作']],
+      card: { role: 'PLAYER / OPERATOR / BUILDER', name: 'LONG YUJIE', meta: '25 · KOBE · ECONOMICS M.A.', caption: '懂峡谷里的情绪，也能把峡谷外的事情做完。' },
     },
     fit: {
-      title: '我的复合优势',
-      intro: '不是把经历平均摊开，而是把它们收成几条能被招聘方理解的能力线。',
+      kicker: '01 / WHY THIS COMBINATION MATTERS',
+      title: '不是“我很热爱”，而是这份热爱能产生什么岗位价值',
+      intro: 'LPL 品牌运营需要的不只是电竞浓度，也不是单纯的内容执行。我的稀缺点，是四种能力在同一个人身上交叉。',
       items: [
-        {
-          title: 'Agent 实践',
-          detail: '长期使用并迭代数字分身、MCP 工具链、JD 助手，把 AI 从聊天工具推进到可协作的工作系统。',
-        },
-        {
-          title: '数据标准与质检意识',
-          detail: '从经济学计量训练、funcrowd 语音数据、新闻校对流程中，形成对数据口径、质量标准和复盘机制的敏感度。',
-        },
-        {
-          title: '跨文化与日本场景',
-          detail: '在日 4 年，日语 N1，展会口译、亚马逊日本站推广、神户大学 TA 经历，让我能处理跨语言用户表达。',
-        },
-        {
-          title: '用户洞察与内容感',
-          detail: '游戏长期体验、志愿活动、活动策划和自我分析型 Agent，让我更关注人的动机、情绪和反馈。',
-        },
+        { index: '01', signal: 'PLAYER TRUTH', title: '玩家体感够深', detail: 'S3 至今、8,000+ 小时、单双排超凡大师。版本强弱、排位目标、队友协作、连败情绪和赛事叙事，不是调研报告里的词。', value: '更快判断什么内容是玩家真正在意，而不是品牌自我感动。' },
+        { index: '02', signal: 'BRAND EXECUTION', title: '品牌工作做过全链路', detail: '在 ACROBiosystems 日本市场部参与日语内容、官方 X、展会、品牌资产与跨团队交付，做过从发布前 QA 到现场落地。', value: '能把创意落到排期、素材、口径、协作和复盘，而不只停在提案。' },
+        { index: '03', signal: 'AI MULTIPLIER', title: 'AI 能力有真实产品证据', detail: '独立定义并持续迭代 AI Hot Tracker：19 家公司、134 个公开入口、1,470 条信号、12 个功能模块。', value: '能把舆情、竞品、热点和合作线索从信息噪音变成可行动判断。' },
+        { index: '04', signal: 'JAPAN CONTEXT', title: '日本市场不是标签', detail: '在日 4 年，日语 N1；做过日语本地化、亚马逊日本站支持、展会口译与跨文化沟通。', value: '能为 LPL 的日本受众、海外传播与中日内容语境提供一手判断。' },
       ],
     },
-    portfolio: {
-      title: 'Portfolio by Direction',
-      intro: '按求职方向组织案例：每个方向都有一个主案例和一组支撑证据，避免变成散乱项目列表。',
-      categories: [
-        {
-          direction: 'AI 数据运营 / 多模态 AI 助手',
-          intent: '适合数据生产、助手体验、Prompt 策略、质量评估、用户感知类岗位。',
-          image: './assets/second-brain-map.svg',
-          featured: {
-            name: 'Obsidian Second Brain',
-            type: 'Multi-Agent AI 助手原型',
-            problem: '人并不缺记录工具，缺的是能长期理解自己、参与决策、持续演化的系统。',
-            action: '搭建 4 个 AI 角色，设计人设、边界、记忆策略和多轮对话逻辑，用 A2A 协作完成信息流转。',
-            proof: '每天真实使用、每天迭代；沉淀面试教练、决策教练、JD 筛选助手等可复用 Prompt SOP。',
-            ability: '证明我能定义 AI 助手理想态、发现 badcase、设计质量边界和复盘机制。',
-          },
-          supports: ['JD Match Assistant', 'funcrowd 日语语音数据', '神户新闻社内容质量观察'],
-        },
-        {
-          direction: '金融科技 AI PM',
-          intent: '适合金融科技产品、基金工具、AI 投资辅助、数据分析与产品策略类岗位。',
-          image: './assets/fund-architecture.svg',
-          featured: {
-            name: 'Fund Decision Coach',
-            type: 'AI × 金融产品旗舰案例',
-            problem: '基金工具很容易滑向“推荐”和“预测”，但普通投资者真正缺的是决策过程里的理解与约束。',
-            action: '调研 GitHub 50+ 金融 AI 项目，自建五层分类法，定义持仓诊断、每日简报、情景推演、行为偏差识别。',
-            proof: 'Claude API + MCP + Python + AKShare/Pandas + 天天基金数据源；明确不荐基、不预测、不替决策。',
-            ability: '证明我能同时处理市场空白、产品定位、模块拆解、技术选型和合规边界。',
-          },
-          supports: ['AI 经济不确定性研究', '经济学 / 金融工学训练', 'R / Stata 计量分析'],
-        },
-        {
-          direction: '游戏发行 / 日本运营本地化',
-          intent: '适合日本运营、本地化、发行、内容体验、玩家洞察类岗位。',
-          image: './assets/project-ai-process.png',
-          featured: {
-            name: 'Soli / 朔璃 Codex Pet',
-            type: '多模态创作与发布项目',
-            problem: '一个 AI 助手体验不只来自模型，也来自形象、状态、反馈、节奏和可持续更新的资产体系。',
-            action: '使用 Codex 协作完成原创桌宠角色设定、三形态机制、spritesheet、pet.json、预览图、发布包和版权材料。',
-            proof: '完成从角色概念、视觉素材、安装验证到发布说明的闭环，并围绕素材一致性和体验做 QA。',
-            ability: '证明我能把 AI 生成内容推进到可安装、可验证、可发布的轻量 IP / UGC 项目。',
-          },
-          supports: ['英雄联盟 8000h+ / 原神 AR59', '亚马逊日本站推广', '展会口译 / 日本用户沟通'],
-        },
-        {
-          direction: 'Agent 工具链 / 个人系统',
-          intent: '适合 Agent 工具、内部效率平台、AI 工作流、个人生产力系统类岗位。',
-          image: './assets/mcp-toolchain.svg',
-          featured: {
-            name: 'MCP Toolchain',
-            type: 'Agent 开发与效率工具链',
-            problem: '真正影响 Agent 可用性的，往往不是模型，而是联网、检索、配置、聚合这些没人补的小缺口。',
-            action: '开发 DeepSeek Web Search MCP、多源求职搜索聚合引擎、Claude Code 一键配置工具。',
-            proof: '覆盖搜索、聚合、权限配置、API 代理、多 MCP 服务接入，走过需求识别到开源落地的闭环。',
-            ability: '证明我不只是会用 AI，而是能在工具链层面让 AI 更可用。',
-          },
-          supports: ['DeepSeek Web Search MCP', '多源求职搜索聚合', 'Claude Code 自动配置'],
-        },
+    featured: {
+      kicker: '02 / FEATURED CASE',
+      title: '把 1,470 条噪音，变成能行动的品牌信号',
+      subtitle: 'AI Hot Tracker · 市场情报与业务信号 Dashboard · 2026.07—至今',
+      badge: 'LIVE PRODUCT', view: '打开真实产品',
+      facts: [
+        ['问题', '公开信息分散在官网、新闻、活动与社媒里。人工检索慢、噪音高，也很难追溯“为什么值得关注”。'],
+        ['我做了什么', '定义业务场景、信息口径、评分规则和验收标准；用 AI 协作完成采集、去重、分层、Dashboard 与持续迭代。'],
+        ['结果', '覆盖 19 家公司、134 个数据入口与 1,470 条信号；建立 6 组规则、67 个中英日标签、612 条结构化命中，累计生成 28 份日报。'],
+        ['我的边界', '代码实现主要由 AI 协作完成；我负责问题定义、数据口径、规则设计、结果验收与 badcase 复盘——不把“会调度 AI”伪装成“独立全栈开发”。'],
       ],
+      metrics: [['12', '产品模块'], ['19', '目标公司'], ['134', '公开数据入口'], ['1,470', '累计信号']],
+      transferTitle: '它为什么与电竞品牌运营有关？',
+      transfer: '行业会变，底层工作不变：持续监听信号、区分噪音与机会、保留证据、给出下一步动作。把公司池换成战队 / 选手 / 平台 / 赞助商，它就能成为赛事品牌的情报底座。',
     },
-    proofs: {
-      title: '经历证据 / 待补充真实照片',
-      intro:
-        '这一组不是生活相册，而是给经历加“现场感”。你后续提供照片后，每张图会绑定一个能力点。',
+    cases: {
+      kicker: '03 / PROOF OF EXECUTION',
+      title: '不只有一个 AI 项目：我也做过内容、现场与轻量 IP',
+      intro: '三个案例分别证明：我能把品牌内容发出去、把项目落到现场，也能把生成式创意做成可发布资产。',
       items: [
-        {
-          title: '志愿活动与非语言沟通',
-          tag: '用户洞察',
-          image: './assets/contact-human-ai.png',
-          proof: '残障儿童教育支援经历可以证明我不是只会分析文本，也接触过更细腻、更非标准化的人类反馈。',
-          needed: '可替换为志愿活动现场照 / 活动材料照',
-        },
-        {
-          title: '展会口译与跨文化需求澄清',
-          tag: '跨文化运营',
-          image: './assets/about-human-ai.png',
-          proof: '展会现场能证明我在真实商务压力下做过需求澄清、产品转译和买家沟通。',
-          needed: '可替换为展会证件、现场照、合影或展台照片',
-        },
-        {
-          title: 'AI 工作桌面与项目过程',
-          tag: 'Agent 实践',
-          image: './assets/project-ai-studio.png',
-          proof: 'Obsidian、Claude/Codex、项目截图能把“我每天在用 AI 做系统”变成可见证据。',
-          needed: '可替换为 Obsidian / Claude / Codex / GitHub 截图',
-        },
-        {
-          title: '日本生活与校园场景',
-          tag: '中日语境',
-          image: './assets/profile-portrait-editorial.png',
-          proof: '神户大学、研究室、城市生活照片能补足“在日 4 年”的真实语境，而不是只写在简历里。',
-          needed: '可替换为校园、研究室、神户街景或日常学习照片',
-        },
+        { number: 'CASE 02', type: 'JAPAN MARKETING / BRAND OPS', title: 'ACROBiosystems 日本市场运营', image: './assets/project-ai-process.png', alt: '日本市场内容与流程工作视觉', summary: '从日语内容与官方 X，到 JSGCT 展会与品牌资产管理；我第一次把“内容正确”推进到“团队能稳定交付”。', bullets: ['数十篇 Newsletter / Webinar / 产品内容日语翻译与发布前校验', '参与 JSGCT 从物料、物流、布展到数百张线索整理的完整流程', '标准化资产索引，识别 91 份待翻译资料；定义 8 种 Banner 规格'], takeaway: '给 LPL 的价值：内容口径、跨团队协作、活动现场与赛后沉淀都能接住。' },
+        { number: 'CASE 03', type: 'AIGC / CHARACTER CONTENT', title: 'Soli / 朔璃原创桌宠', image: './assets/soli-three-forms.png', alt: 'Soli 朔璃桌宠三种形态', summary: '不是停在一张 AI 图：从角色人格、三形态机制到 8×9 spritesheet、安装验证、发布包与版权材料，做成可交付作品。', bullets: ['角色设定与视觉资产保持人格一致性', '围绕透明背景、动作连贯、配置与安装做素材 QA', '完成 README、预览、发布包和 IP 保护说明'], takeaway: '给 LPL 的价值：理解角色资产、粉丝内容与 UGC 不只是创意，还需要一致性和发布闭环。', link: links.soli, linkLabel: '查看 GitHub' },
+        { number: 'CASE 04', type: 'EVENT / SPONSORSHIP', title: '300+ 人校级活动与赞助转化', image: './assets/about-human-ai.png', alt: '活动策划与内容思考视觉', summary: '主导覆盖 22 个学院的外语配音大赛。面对赞助被拒、场地限制与隐私边界，不硬拗规则，而是重构方案。', bullets: ['赞助提案重构后，金额从 6,000 元提升至 10,000 元', '用主持人口播、票券 Logo、决赛 PPT 组合替代违规立牌', '拒绝直接交付学生名单，改为自愿扫码，约 120 人注册'], takeaway: '给 LPL 的价值：能同时算品牌曝光、合作方诉求、用户感受与执行边界。' },
       ],
     },
-    skills: {
-      title: '能力结构',
-      groups: [
-        ['AI / Agent', ['Prompt Engineering', 'Agent 编排', 'MCP', 'A2A', 'RAG', 'Workflow', 'Codex']],
-        ['数据与评估', ['R', 'Stata', 'Python 基础', '数据标准', 'SOP', '质量复盘']],
-        ['产品与运营', ['市场调研', 'PRD', '用户研究', '内容审核', '本地化', '项目推进']],
-        ['复合底盘', ['经济学', '金融工学', '日语 N1', '英语资料阅读', '中日英三语']],
+    lplPlan: {
+      kicker: '04 / TRANSFER CONCEPT', title: '如果进入 LPL，我会先搭一张“品牌信号作战图”',
+      intro: '这是能力迁移方案，不是伪装成已上线项目。目标不是再造一个复杂系统，而是让每个比赛周的内容判断更快、更有证据。',
+      conceptLabel: 'LPL BRAND SIGNAL DESK / CONCEPT', lanes: ['玩家与社区信号', '赛事与人物叙事', '品牌与合作机会'], core: 'BRAND\nDECISION',
+      steps: [
+        { number: '01', title: 'LISTEN / 监听', detail: '战队、选手、平台、社区、合作伙伴与海外受众，多源采集但保留原始证据。' },
+        { number: '02', title: 'TRIAGE / 分层', detail: '按时效、品牌相关度、情绪风险、受众规模和叙事潜力分层，不让热度替代判断。' },
+        { number: '03', title: 'NARRATIVE / 成稿', detail: '把比赛结果翻译成人物弧光、队伍关系和玩家共同记忆，并检查中日语境差异。' },
+        { number: '04', title: 'ACTION / 复盘', detail: '输出内容 brief、传播窗口、合作机会与风险提示；赛后把反馈回填成下一轮规则。' },
       ],
+      outputsTitle: '第一阶段可以交付', outputs: ['每日品牌信号雷达', '比赛周叙事 Brief', '合作伙伴机会板', '中日内容本地化 QA', '赛后传播复盘'], principle: 'AI 负责扩大听力，人负责做品牌判断。',
+    },
+    character: {
+      kicker: '05 / HOW I WORK', title: '我身上最像运营的，不是会热闹，是会把反馈变成下一版',
+      quote: '能向真正懂的人低头学习，但不会把判断权交出去。',
+      body: '我不是先把术语学齐再开始的人。缺搜索就做 MCP，抓不到动态页就补渲染脚本，信息太散就搭 Hot Tracker。很多东西是先做出来，后来才发现它叫 Agent、Workflow 或数据产品。',
+      principles: [
+        { title: '先做，再命名', detail: '不等“完美再开始”。先让问题出现一个可用版本，再用结果校准方法。' },
+        { title: '失败 → 复盘 → 武器化', detail: '一次反馈不是情绪终点，而是下一版的输入；我会把踩过的坑迅速变成规则。' },
+        { title: '真，比包装重要', detail: '不会把 AI 协作开发说成独立全栈，也不会把简单项目吹成宏大叙事。' },
+      ],
+    },
+    timeline: {
+      kicker: '06 / FIELD NOTES', title: '这些经历，组成了我看电竞品牌的方式',
+      items: [
+        { date: '2019—2021', title: '江西师范大学 · 学术实践中心部长', detail: '策划 22 个学院、300+ 人活动；做赞助、传播、现场与合规取舍。', tag: '活动与品牌' },
+        { date: '2022—NOW', title: '冈山 → 神户 · 在日 4 年', detail: '日语 N1，本科经济学优秀毕业生；现为神户大学经济学硕士，持续在中日语境之间工作。', tag: '日本市场' },
+        { date: '2025—NOW', title: 'TA / 展会口译 / 日本站支持', detail: '从课堂、商务现场到跨境电商，训练需求澄清、信息转译和现场应变。', tag: '跨文化执行' },
+        { date: '2026—NOW', title: 'ACROBiosystems 日本市场部', detail: '内容、社媒、展会、品牌资产与 AI 市场情报产品并行推进。', tag: '品牌 × AI' },
+      ],
+      stackTitle: '我能直接带进团队的能力',
+      stack: [['品牌运营', ['内容策划', '社媒发布', '活动执行', '品牌资产', 'SOP / 复盘']], ['AI 与数据', ['Prompt / Context', 'Agent Workflow', 'Dashboard', '质量规则', 'R / Stata']], ['玩家与市场', ['MOBA 玩家洞察', '赛事叙事', '日本本地化', '日语 N1', '中日英资料']]],
     },
     contact: {
-      title: '如果你在找一个真正把 AI 用进问题里的人，我们可以聊聊',
-      body:
-        '我在寻找 AI 产品、AI 数据运营、多模态 AI 助手、金融科技产品、日本运营/本地化相关实习。这个网站会持续更新成我的作品集。',
+      kicker: '07 / CONTACT', title: '如果你在找一个既在峡谷里待得够久，\n又能走出峡谷把事情做完的人。',
+      body: '我正在寻找英雄联盟电竞品牌运营、赛事内容、游戏发行与日本市场相关机会。可以从一场比赛、一条内容，或这份作品集聊起。',
+      email: '发邮件', github: 'GitHub', tracker: 'AI Hot Tracker', phone: '电话', note: 'Kobe, Japan · Available for China / Japan opportunities',
     },
-    labels: {
-      language: 'EN',
-      lens: ['问题', '做法', '产出', '能力'],
-      support: '支撑证据',
-      replaceWith: '待替换素材',
-    },
+    disclaimer: '本网站为个人求职作品集。英雄联盟与 LPL 名称仅用于说明本人游戏经历及求职方向；页面未使用官方 Logo、角色美术或赛事素材。',
   },
   en: {
-    nav: ['About', 'Edge', 'Portfolio', 'Proofs', 'Skills', 'Contact'],
+    pageTitle: 'Yujie Long | LoL Esports Brand Operations × AI',
+    nav: [['Why me', '#fit'], ['Cases', '#cases'], ['LPL concept', '#lpl-plan'], ['How I work', '#character'], ['Experience', '#timeline'], ['Contact', '#contact']],
+    language: '中', resume: 'Download LPL Resume',
     hero: {
-      eyebrow: 'LONG YUJIE',
-      title: `I do not treat AI as a label.\nI turn it into a capability I can actually use.`,
-      signature: 'AI Product Practitioner / Agent Native Builder / CN-JP bilingual candidate',
-      intro:
-        'M.A. candidate in Economics at Kobe University. This site is not a compressed resume, but a portfolio of AI product practice across agents, data standards, workflows, finance, games, and Japan-facing user contexts.',
-      meta: ['AI Product Portfolio', 'Agent / Workflow', 'CN-JP bilingual', 'Summer 2026 Internship'],
-      primary: 'View Portfolio',
-      secondary: 'Download Resume',
-    },
-    about: {
-      title: 'How I work',
-      body:
-        'I often build before I know the perfect name for what I am building. Only later do I realize it maps to multi-agent systems, A2A, or workflow design. Methods matter when they help me make complex problems observable, reviewable, and improvable.',
-      note:
-        'This site shows not just what I know, but how I define target states, build tools, evaluate outputs, and place AI inside real human situations.',
-      stats: [
-        ['4', 'Long-running AI roles'],
-        ['80+', 'JDs evaluated by workflow'],
-        ['50+', 'Finance AI projects reviewed'],
-        ['3', 'Working languages'],
-      ],
+      eyebrow: 'LONG YUJIE · ESPORTS BRAND OPERATIONS', title: 'From Season 3\nto Master.',
+      statement: 'Now I want to turn 8,000 hours of player insight into brand impact for the LPL.',
+      intro: 'I did not start understanding League because I wanted an esports job, and I do not keep AI as a line on my skills list. A decade of play, Japan-facing brand operations, and a live AI intelligence product let me connect player emotion, narrative opportunities, and execution.',
+      primary: 'See the value I bring', metrics: [['8,000+', 'League hours'], ['MASTER', 'Solo / duo rank'], ['S3—NOW', 'Active player'], ['4 YEARS', 'Living in Japan']],
+      card: { role: 'PLAYER / OPERATOR / BUILDER', name: 'LONG YUJIE', meta: '25 · KOBE · ECONOMICS M.A.', caption: 'I understand the emotion in the Rift—and finish the work outside it.' },
     },
     fit: {
-      title: 'Compound edge',
-      intro: 'The point is not to list everything I have done, but to connect them into several understandable capability lines.',
+      kicker: '01 / WHY THIS COMBINATION MATTERS', title: 'Not just passion—what that passion can produce in the role',
+      intro: 'Esports brand operations requires more than fandom or content execution. My edge is the intersection of four capabilities in one person.',
       items: [
-        { title: 'Agent practice', detail: 'Second Brain, MCP tools, and JD assistant move AI from chat into cooperative work systems.' },
-        { title: 'Data standards', detail: 'Econometrics, voice data, and newsroom QA trained my sensitivity to quality, standards, and review loops.' },
-        { title: 'Japan-facing context', detail: 'Japanese N1, four years in Japan, exhibitions, Amazon JP promotion, and TA work support cross-language user understanding.' },
-        { title: 'User insight', detail: 'Games, volunteering, event planning, and self-analysis agents make me attentive to motivation, emotion, and feedback.' },
+        { index: '01', signal: 'PLAYER TRUTH', title: 'First-hand player depth', detail: 'Season 3 to today, 8,000+ hours, Master in solo / duo. Patches, ranked goals, teamwork, loss streaks, and match narratives are lived context—not research vocabulary.', value: 'I can tell what players truly care about instead of creating brand-first content.' },
+        { index: '02', signal: 'BRAND EXECUTION', title: 'End-to-end brand work', detail: 'At ACROBiosystems Japan marketing, I work across Japanese content, official X, exhibitions, brand assets, and cross-team delivery.', value: 'I can move ideas into schedules, assets, messaging, collaboration, and review.' },
+        { index: '03', signal: 'AI MULTIPLIER', title: 'AI with product evidence', detail: 'I defined and iterate AI Hot Tracker: 19 companies, 134 public sources, 1,470 signals, and 12 product modules.', value: 'I can turn noise across sentiment, competitors, trends, and partnerships into decisions.' },
+        { index: '04', signal: 'JAPAN CONTEXT', title: 'Japan is lived context', detail: 'Four years in Japan, JLPT N1, with localization, Amazon Japan support, exhibitions, and cross-cultural communication.', value: 'I bring first-hand judgment for Japanese audiences and cross-border content.' },
       ],
     },
-    portfolio: {
-      title: 'Portfolio by Direction',
-      intro: 'Cases are grouped by career direction, each with a flagship case and supporting evidence.',
-      categories: [
-        {
-          direction: 'AI Data Operations / Multimodal AI Assistants',
-          intent: 'For roles around data production, assistant quality, prompt strategy, evaluation, and user perception.',
-          image: './assets/second-brain-map.svg',
-          featured: {
-            name: 'Obsidian Second Brain',
-            type: 'Multi-Agent Assistant Prototype',
-            problem: 'People do not lack note tools; they lack systems that understand them over time and support decisions.',
-            action: 'Built four AI roles with boundaries, memory strategy, and multi-turn logic, coordinated through A2A-style workflows.',
-            proof: 'Used and iterated daily; produced reusable SOPs for interview coaching, decisions, and JD filtering.',
-            ability: 'Shows target-state definition, badcase discovery, quality boundaries, and review mechanisms.',
-          },
-          supports: ['JD Match Assistant', 'funcrowd Japanese voice data', 'Kobe Shimbun content QA observation'],
-        },
-        {
-          direction: 'Fintech AI PM',
-          intent: 'For fintech products, fund tools, AI-assisted investment, data analysis, and product strategy.',
-          image: './assets/fund-architecture.svg',
-          featured: {
-            name: 'Fund Decision Coach',
-            type: 'AI × Fintech Flagship Case',
-            problem: 'Fund tools easily become recommendation or prediction machines, while users need better decision support.',
-            action: 'Reviewed 50+ finance AI projects, built a taxonomy, and defined diagnosis, briefing, simulation, and bias detection modules.',
-            proof: 'Claude API + MCP + Python + fund data sources, with explicit boundaries: no recommendation, no prediction, no delegated decision.',
-            ability: 'Shows market scanning, product positioning, module design, technical choices, and compliance awareness.',
-          },
-          supports: ['AI economic uncertainty research', 'Economics / finance training', 'R / Stata econometrics'],
-        },
-        {
-          direction: 'Game Publishing / Japan Operations',
-          intent: 'For Japan operations, localization, publishing, content experience, and player insight roles.',
-          image: './assets/project-ai-process.png',
-          featured: {
-            name: 'Soli / Codex Pet',
-            type: 'Multimodal Creation & Release Project',
-            problem: 'An AI assistant experience is shaped by character, state, feedback, rhythm, and maintainable assets.',
-            action: 'Used Codex to create character settings, three-state mechanics, spritesheet, pet.json, preview, release package, and IP materials.',
-            proof: 'Completed the loop from concept and assets to install validation and release documentation.',
-            ability: 'Shows AI-generated content pushed into a validated, publishable lightweight IP / UGC project.',
-          },
-          supports: ['LoL 8000h+ / Genshin AR59', 'Amazon Japan promotion', 'Exhibition interpreting'],
-        },
-        {
-          direction: 'Agent Toolchain / Personal Systems',
-          intent: 'For agent tooling, internal efficiency platforms, AI workflows, and personal productivity systems.',
-          image: './assets/mcp-toolchain.svg',
-          featured: {
-            name: 'MCP Toolchain',
-            type: 'Agent Tooling Practice',
-            problem: 'Useful agents are often blocked not by models, but by missing links such as search, scraping, setup, and aggregation.',
-            action: 'Built DeepSeek Web Search MCP, multi-source job search, and Claude Code setup automation.',
-            proof: 'Covered search, aggregation, permissions, API proxy, and MCP service setup from need discovery to release.',
-            ability: 'Shows that I can make AI more usable at the toolchain layer.',
-          },
-          supports: ['DeepSeek Web Search MCP', 'Multi-source job search', 'Claude Code setup automation'],
-        },
-      ],
+    featured: {
+      kicker: '02 / FEATURED CASE', title: 'Turning 1,470 pieces of noise into actionable brand signals', subtitle: 'AI Hot Tracker · Market Intelligence Dashboard · Jul 2026—Present', badge: 'LIVE PRODUCT', view: 'Open live product',
+      facts: [['Problem', 'Public signals were scattered across websites, news, events, and social media. Manual review was slow, noisy, and hard to explain.'], ['What I did', 'Defined user scenarios, data scope, scoring rules, and acceptance criteria; used AI collaboration to build collection, deduplication, triage, dashboard, and iteration.'], ['Outcome', '19 companies, 134 data sources, 1,470 signals, six rule groups, 67 multilingual tags, 612 structured hits, and 28 daily briefs.'], ['My boundary', 'AI handled much of the implementation. I owned problem framing, data scope, rules, acceptance, and badcase reviews—I do not mislabel AI orchestration as solo full-stack development.']],
+      metrics: [['12', 'Product modules'], ['19', 'Companies'], ['134', 'Public sources'], ['1,470', 'Signals']], transferTitle: 'Why does this matter for esports brand operations?', transfer: 'Industries change; the core work does not: listen continuously, separate noise from opportunity, preserve evidence, and recommend an action. Replace the company pool with teams, players, platforms, and partners, and it becomes an esports brand intelligence layer.',
     },
-    proofs: {
-      title: 'Experience Proofs / Photos to Add',
-      intro: 'These are not lifestyle photos. Each image should prove one experience or capability point.',
+    cases: {
+      kicker: '03 / PROOF OF EXECUTION', title: 'Beyond one AI product: content, field operations, and lightweight IP', intro: 'Three cases show that I can publish brand content, deliver on-site work, and turn generative ideas into release-ready assets.',
       items: [
-        { title: 'Volunteering and non-verbal communication', tag: 'User insight', image: './assets/contact-human-ai.png', proof: 'Volunteering can show contact with nuanced, non-standard human feedback beyond text analysis.', needed: 'Replace with volunteering photos or activity materials.' },
-        { title: 'Exhibition interpreting', tag: 'Cross-cultural ops', image: './assets/about-human-ai.png', proof: 'Exhibition scenes prove real-time product translation, needs clarification, and buyer communication.', needed: 'Replace with badge, venue, booth, or event photos.' },
-        { title: 'AI work desk and project process', tag: 'Agent practice', image: './assets/project-ai-studio.png', proof: 'Screenshots of Obsidian, Claude/Codex, or GitHub make daily AI practice visible.', needed: 'Replace with Obsidian / Claude / Codex / GitHub screenshots.' },
-        { title: 'Japan and campus context', tag: 'CN-JP context', image: './assets/profile-portrait-editorial.png', proof: 'Kobe University or Japan life photos make four years in Japan more concrete.', needed: 'Replace with campus, lab, city, or study photos.' },
+        { number: 'CASE 02', type: 'JAPAN MARKETING / BRAND OPS', title: 'ACROBiosystems Japan Marketing', image: './assets/project-ai-process.png', alt: 'Japan marketing workflow visual', summary: 'From Japanese content and official X to JSGCT and brand asset governance, I learned to turn correct content into repeatable team delivery.', bullets: ['Dozens of Japanese newsletters, webinars, and product-content QA checks', 'JSGCT delivery from assets and logistics to booth operations and lead handling', 'Standardized asset index, found 91 translation gaps, defined eight banner specifications'], takeaway: 'For LPL: I can own messaging, cross-team delivery, event execution, and post-event learning.' },
+        { number: 'CASE 03', type: 'AIGC / CHARACTER CONTENT', title: 'Soli — Original Desktop Pet', image: './assets/soli-three-forms.png', alt: 'Three forms of the Soli desktop pet', summary: 'Not just an AI image: character personality, three-state mechanics, 8×9 spritesheet, install QA, release package, and IP materials.', bullets: ['Kept character voice and visual assets consistent', 'QA for transparency, motion, configuration, and installation', 'Completed README, previews, release package, and IP notes'], takeaway: 'For LPL: character assets and fan UGC need consistency and a release loop, not only ideas.', link: links.soli, linkLabel: 'View on GitHub' },
+        { number: 'CASE 04', type: 'EVENT / SPONSORSHIP', title: '300+ Person Campus Campaign', image: './assets/about-human-ai.png', alt: 'Event planning visual', summary: 'I led a 22-school dubbing competition. When sponsorship, venue rules, and privacy constraints collided, I redesigned the plan instead of forcing it through.', bullets: ['Reworked the proposal and grew sponsorship from RMB 6,000 to 10,000', 'Replaced prohibited standees with host mentions, ticket logo, and deck placement', 'Protected student data and used opt-in QR conversion for about 120 registrations'], takeaway: 'For LPL: I balance brand exposure, partner goals, audience trust, and execution constraints.' },
       ],
     },
-    skills: {
-      title: 'Capability Stack',
-      groups: [
-        ['AI / Agent', ['Prompt Engineering', 'Agent Orchestration', 'MCP', 'A2A', 'RAG', 'Workflow', 'Codex']],
-        ['Data & Evaluation', ['R', 'Stata', 'Basic Python', 'Data Standards', 'SOP', 'QA Review']],
-        ['Product & Ops', ['Market Research', 'PRD', 'User Research', 'Content QA', 'Localization', 'Project Delivery']],
-        ['Compound Base', ['Economics', 'Financial Engineering', 'Japanese N1', 'English Reading', 'CN / JP / EN']],
-      ],
+    lplPlan: {
+      kicker: '04 / TRANSFER CONCEPT', title: 'My first build for LPL: a Brand Signal Desk', intro: 'This is a capability-transfer concept, not a pretend deployed project. The goal is a lightweight system that makes each match-week decision faster and more traceable.', conceptLabel: 'LPL BRAND SIGNAL DESK / CONCEPT', lanes: ['Player & community signals', 'Match & talent narratives', 'Brand & partner opportunities'], core: 'BRAND\nDECISION',
+      steps: [{ number: '01', title: 'LISTEN', detail: 'Teams, players, platforms, communities, partners, and overseas audiences—with original evidence retained.' }, { number: '02', title: 'TRIAGE', detail: 'Rank by urgency, brand relevance, sentiment risk, audience size, and narrative potential.' }, { number: '03', title: 'NARRATIVE', detail: 'Translate match outcomes into character arcs, team relationships, shared memories, and CN-JP context.' }, { number: '04', title: 'ACTION', detail: 'Deliver briefs, windows, partner opportunities, and risk notes; feed post-match response back into the rules.' }],
+      outputsTitle: 'Phase-one outputs', outputs: ['Daily signal radar', 'Match-week narrative brief', 'Partner opportunity board', 'CN-JP localization QA', 'Post-match review'], principle: 'AI expands listening. Humans make the brand judgment.',
     },
-    contact: {
-      title: 'If you need someone who puts AI into real problems, let’s talk',
-      body:
-        'I am looking for internships around AI product, AI data operations, multimodal AI assistants, fintech products, and Japan-facing operations/localization. This site will keep evolving as my portfolio.',
+    character: {
+      kicker: '05 / HOW I WORK', title: 'What makes me an operator is not noise—it is turning feedback into the next version', quote: 'I can learn with humility from people who know more, without outsourcing my judgment.', body: 'I do not wait until every term is mastered. When search was missing, I built an MCP; when dynamic pages failed, I added rendering; when signals became fragmented, I built Hot Tracker. I often build first and later discover the industry name: agent, workflow, or data product.',
+      principles: [{ title: 'Build, then name it', detail: 'Do not wait for a perfect start. Make a usable version and let the result refine the method.' }, { title: 'Failure → review → weapon', detail: 'Feedback is input for the next version. I turn repeated mistakes into explicit rules quickly.' }, { title: 'Truth over packaging', detail: 'I will not call AI-assisted implementation solo full-stack work, or inflate small projects into heroic stories.' }],
     },
-    labels: { language: '中', lens: ['Problem', 'Action', 'Proof', 'Ability'], support: 'Supporting evidence', replaceWith: 'Replace with' },
+    timeline: {
+      kicker: '06 / FIELD NOTES', title: 'The experiences behind how I see esports brands',
+      items: [{ date: '2019—2021', title: 'Jiangxi Normal University · Center Lead', detail: 'Led a 22-school, 300+ person campaign across sponsorship, media, field delivery, and compliance.', tag: 'Events & brand' }, { date: '2022—NOW', title: 'Okayama → Kobe · Four years in Japan', detail: 'JLPT N1, economics graduate with honors, now an Economics M.A. candidate at Kobe University.', tag: 'Japan market' }, { date: '2025—NOW', title: 'TA / Exhibitions / Japan e-commerce', detail: 'Needs clarification, real-time translation, and cross-cultural execution across classrooms, trade shows, and commerce.', tag: 'Cross-cultural ops' }, { date: '2026—NOW', title: 'ACROBiosystems Japan Marketing', detail: 'Content, social, exhibitions, brand assets, and an AI market-intelligence product.', tag: 'Brand × AI' }],
+      stackTitle: 'Capabilities I can bring into the team', stack: [['Brand Operations', ['Content planning', 'Social publishing', 'Events', 'Brand assets', 'SOP / reviews']], ['AI & Data', ['Prompt / Context', 'Agent workflow', 'Dashboard', 'Quality rules', 'R / Stata']], ['Players & Markets', ['MOBA insight', 'Esports narrative', 'Japan localization', 'JLPT N1', 'CN / JP / EN research']]],
+    },
+    contact: { kicker: '07 / CONTACT', title: 'If you need someone who has spent enough time in the Rift—\nand can still finish the work outside it.', body: 'I am looking for opportunities in League esports brand operations, match content, game publishing, and Japan-facing markets. We can start with a match, a piece of content, or this portfolio.', email: 'Email', github: 'GitHub', tracker: 'AI Hot Tracker', phone: 'Phone', note: 'Kobe, Japan · Available for China / Japan opportunities' },
+    disclaimer: 'Personal career portfolio. League of Legends and LPL are referenced only to describe my playing history and career direction; no official logos, character art, or tournament assets are used.',
   },
+}
+
+function SectionHeader({ kicker, title, intro, wide = false }) {
+  return <div className={`section-header${wide ? ' section-header-wide' : ''}`}><span className="section-kicker">{kicker}</span><h2>{title}</h2>{intro && <p>{intro}</p>}</div>
+}
+
+function ArenaMap({ labels, core }) {
+  const nodes = [['105', '499'], ['198', '410'], ['309', '309'], ['407', '216'], ['503', '112'], ['105', '470'], ['470', '150'], ['118', '500'], ['500', '118']]
+  return (
+    <div className="arena-map" aria-hidden="true">
+      <svg viewBox="0 0 620 620" role="presentation">
+        <defs>
+          <linearGradient id="laneGold" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stopColor="#506272" stopOpacity=".25" /><stop offset=".55" stopColor="#d1af70" stopOpacity=".95" /><stop offset="1" stopColor="#56ded4" stopOpacity=".38" /></linearGradient>
+          <radialGradient id="coreGlow"><stop offset="0" stopColor="#56ded4" stopOpacity=".48" /><stop offset="1" stopColor="#56ded4" stopOpacity="0" /></radialGradient>
+        </defs>
+        <circle cx="310" cy="310" r="268" fill="none" stroke="rgba(221,205,172,.13)" />
+        <circle cx="310" cy="310" r="212" fill="none" stroke="rgba(221,205,172,.07)" strokeDasharray="3 10" />
+        <path d="M98 498 C198 410 210 230 500 112" fill="none" stroke="url(#laneGold)" strokeWidth="3" />
+        <path d="M105 500 C210 482 355 394 505 116" fill="none" stroke="url(#laneGold)" strokeWidth="2" opacity=".78" />
+        <path d="M98 500 L503 110" fill="none" stroke="url(#laneGold)" strokeWidth="1.4" opacity=".56" />
+        <path d="M122 472 C220 425 333 315 470 150" fill="none" stroke="rgba(86,222,212,.18)" strokeWidth="34" strokeLinecap="round" />
+        <circle cx="310" cy="310" r="84" fill="url(#coreGlow)" />
+        {nodes.map(([cx, cy], index) => <g key={`${cx}-${cy}`}><circle cx={cx} cy={cy} r={index === 2 ? 9 : 5} fill={index === 2 ? '#56ded4' : '#d1af70'} /><circle cx={cx} cy={cy} r={index === 2 ? 20 : 12} fill="none" stroke={index === 2 ? 'rgba(86,222,212,.3)' : 'rgba(209,175,112,.2)'} /></g>)}
+      </svg>
+      {labels?.map((label, index) => <span className={`lane-label lane-label-${index + 1}`} key={label}>{label}</span>)}
+      {core && <strong className="map-core">{core}</strong>}
+    </div>
+  )
 }
 
 function App() {
   const [lang, setLang] = useState('zh')
   const t = useMemo(() => content[lang], [lang])
 
+  useEffect(() => {
+    document.documentElement.lang = lang === 'zh' ? 'zh-CN' : 'en'
+    document.title = t.pageTitle
+  }, [lang, t.pageTitle])
+
   return (
     <div className="page-shell">
       <header className="topbar">
-        <a className="brand" href="#top">LYJ</a>
-        <nav>
-          {t.nav.map((item, index) => (
-            <a key={item} href={`#section-${index}`}>
-              {item}
-            </a>
-          ))}
-        </nav>
-        <button className="language-switch" onClick={() => setLang(lang === 'zh' ? 'en' : 'zh')}>
-          {t.labels.language}
-        </button>
+        <a className="brand" href="#top" aria-label="Long Yujie home"><span>LYJ</span><i /></a>
+        <nav aria-label="Primary navigation">{t.nav.map(([label, href]) => <a href={href} key={href}>{label}</a>)}</nav>
+        <div className="topbar-actions">
+          <a className="resume-link" href="./resume.pdf" download>{t.resume}</a>
+          <button className="language-switch" onClick={() => setLang(lang === 'zh' ? 'en' : 'zh')} aria-label="Switch language">{t.language}</button>
+        </div>
       </header>
 
       <main>
         <section className="hero" id="top">
-          <img className="hero-art" src="./assets/hero-human-ai.png" alt="" />
-          <div className="hero-overlay" />
-          <div className="hero-content">
-            <div className="avatar portrait-avatar" aria-hidden="true">
-              <img src="./assets/profile-portrait-square.png" alt="" />
+          <div className="hero-grid" /><div className="hero-orbit hero-orbit-one" /><div className="hero-orbit hero-orbit-two" />
+          <div className="hero-inner">
+            <div className="hero-copy">
+              <p className="eyebrow">{t.hero.eyebrow}</p><h1>{t.hero.title}</h1><p className="hero-statement">{t.hero.statement}</p><p className="hero-intro">{t.hero.intro}</p>
+              <div className="hero-actions"><a href="#fit" className="button button-primary">{t.hero.primary}<span aria-hidden="true">↘</span></a><a href="./resume.pdf" className="button button-secondary" download>{t.resume}</a></div>
+              <div className="hero-metrics">{t.hero.metrics.map(([value, label]) => <div key={label}><strong>{value}</strong><span>{label}</span></div>)}</div>
             </div>
-            <p className="eyebrow">{t.hero.eyebrow}</p>
-            <h1>{t.hero.title}</h1>
-            <p className="hero-signature">{t.hero.signature}</p>
-            <p className="hero-intro">{t.hero.intro}</p>
-            <div className="hero-meta">
-              {t.hero.meta.map((item) => <span key={item}>{item}</span>)}
-            </div>
-            <div className="hero-actions">
-              <a href="#section-2" className="button button-primary">{t.hero.primary}</a>
-              <a href="./resume.pdf" className="button button-secondary" download>{t.hero.secondary}</a>
+            <div className="hero-visual">
+              <ArenaMap />
+              <div className="portrait-card"><img src="./assets/profile-portrait-editorial.png" alt="Long Yujie portrait" /><div className="portrait-shade" /><span className="portrait-role">{t.hero.card.role}</span><div className="portrait-meta"><p>{t.hero.card.name}</p><small>{t.hero.card.meta}</small></div></div>
+              <div className="hero-callout"><span>01</span><p>{t.hero.card.caption}</p></div>
             </div>
           </div>
+          <a className="scroll-cue" href="#fit"><span>SCROLL</span><i /></a>
         </section>
 
-        <section className="about section" id="section-0">
-          <div>
-            <span className="section-kicker">01 / WORKING STYLE</span>
-            <h2>{t.about.title}</h2>
-            <p>{t.about.body}</p>
-            <p className="about-note">{t.about.note}</p>
-            <div className="stats-grid">
-              {t.about.stats.map(([value, label]) => (
-                <article key={label}><strong>{value}</strong><span>{label}</span></article>
-              ))}
+        <section className="section fit-section" id="fit">
+          <SectionHeader kicker={t.fit.kicker} title={t.fit.title} intro={t.fit.intro} wide />
+          <div className="fit-grid">{t.fit.items.map((item) => <article className="fit-card" key={item.index}><div className="fit-card-head"><span>{item.index}</span><em>{item.signal}</em></div><h3>{item.title}</h3><p>{item.detail}</p><div className="fit-value"><i />{item.value}</div></article>)}</div>
+        </section>
+
+        <section className="section featured-section" id="cases">
+          <SectionHeader kicker={t.featured.kicker} title={t.featured.title} />
+          <div className="featured-layout">
+            <div className="product-visual">
+              <div className="browser-frame"><div className="browser-bar"><span /><span /><span /><em>ACRO AI HOT TRACKER</em></div><img src="./assets/ai-hot-tracker-dashboard.png" alt="AI Hot Tracker dashboard screenshot" /></div>
+              <div className="product-badge"><i />{t.featured.badge}</div><a href={links.tracker} target="_blank" rel="noreferrer" className="product-link">{t.featured.view}<span>↗</span></a>
+            </div>
+            <div className="featured-copy">
+              <p className="case-subtitle">{t.featured.subtitle}</p>
+              <dl className="case-facts">{t.featured.facts.map(([label, detail]) => <div key={label}><dt>{label}</dt><dd>{detail}</dd></div>)}</dl>
+              <div className="case-metrics">{t.featured.metrics.map(([value, label]) => <div key={label}><strong>{value}</strong><span>{label}</span></div>)}</div>
+              <aside className="transfer-note"><span>→ TRANSFER</span><h3>{t.featured.transferTitle}</h3><p>{t.featured.transfer}</p></aside>
             </div>
           </div>
-          <img className="about-portrait" src="./assets/profile-portrait-editorial.png" alt="Long Yujie portrait" />
         </section>
 
-        <section className="section" id="section-1">
-          <span className="section-kicker">02 / COMPOUND EDGE</span>
-          <h2>{t.fit.title}</h2>
-          <p className="section-intro">{t.fit.intro}</p>
-          <div className="fit-grid">
-            {t.fit.items.map((item) => (
-              <article key={item.title}>
-                <h3>{item.title}</h3>
-                <p>{item.detail}</p>
-              </article>
-            ))}
-          </div>
+        <section className="section supporting-cases">
+          <SectionHeader kicker={t.cases.kicker} title={t.cases.title} intro={t.cases.intro} wide />
+          <div className="case-grid">{t.cases.items.map((item) => <article className="case-card" key={item.number}><div className="case-image"><img src={item.image} alt={item.alt} /><span>{item.number}</span></div><div className="case-card-copy"><p className="case-type">{item.type}</p><h3>{item.title}</h3><p>{item.summary}</p><ul>{item.bullets.map((bullet) => <li key={bullet}>{bullet}</li>)}</ul><div className="case-takeaway">{item.takeaway}</div>{item.link && <a href={item.link} target="_blank" rel="noreferrer">{item.linkLabel}<span>↗</span></a>}</div></article>)}</div>
         </section>
 
-        <section className="section portfolio-section" id="section-2">
-          <span className="section-kicker">03 / PORTFOLIO</span>
-          <div className="section-heading wide-heading">
-            <h2>{t.portfolio.title}</h2>
-            <p>{t.portfolio.intro}</p>
-          </div>
-          <div className="portfolio-categories">
-            {t.portfolio.categories.map((category, index) => (
-              <article className="direction-card" key={category.direction}>
-                <div className="direction-head">
-                  <span>{String(index + 1).padStart(2, '0')}</span>
-                  <div>
-                    <h3>{category.direction}</h3>
-                    <p>{category.intent}</p>
-                  </div>
-                </div>
-                <div className="direction-body">
-                  <img src={category.image} alt="" />
-                  <div className="case-copy">
-                    <span className="case-type">{category.featured.type}</span>
-                    <h4>{category.featured.name}</h4>
-                    <dl>
-                      <div><dt>{t.labels.lens[0]}</dt><dd>{category.featured.problem}</dd></div>
-                      <div><dt>{t.labels.lens[1]}</dt><dd>{category.featured.action}</dd></div>
-                      <div><dt>{t.labels.lens[2]}</dt><dd>{category.featured.proof}</dd></div>
-                      <div><dt>{t.labels.lens[3]}</dt><dd>{category.featured.ability}</dd></div>
-                    </dl>
-                    <div className="support-row">
-                      <b>{t.labels.support}</b>
-                      {category.supports.map((support) => <em key={support}>{support}</em>)}
-                    </div>
-                  </div>
-                </div>
-              </article>
-            ))}
+        <section className="section lpl-plan" id="lpl-plan">
+          <SectionHeader kicker={t.lplPlan.kicker} title={t.lplPlan.title} intro={t.lplPlan.intro} wide />
+          <div className="plan-board">
+            <div className="plan-map-panel"><span className="concept-label">{t.lplPlan.conceptLabel}</span><ArenaMap labels={t.lplPlan.lanes} core={t.lplPlan.core} /><p className="map-principle">{t.lplPlan.principle}</p></div>
+            <div className="plan-process">{t.lplPlan.steps.map((step) => <article key={step.number}><span>{step.number}</span><div><h3>{step.title}</h3><p>{step.detail}</p></div></article>)}<div className="plan-outputs"><h3>{t.lplPlan.outputsTitle}</h3><div>{t.lplPlan.outputs.map((output) => <span key={output}>{output}</span>)}</div></div></div>
           </div>
         </section>
 
-        <section className="section" id="section-3">
-          <span className="section-kicker">04 / EXPERIENCE PROOFS</span>
-          <h2>{t.proofs.title}</h2>
-          <p className="section-intro">{t.proofs.intro}</p>
-          <div className="proof-grid">
-            {t.proofs.items.map((item) => (
-              <article className="proof-card" key={item.title}>
-                <img src={item.image} alt="" />
-                <div>
-                  <span>{item.tag}</span>
-                  <h3>{item.title}</h3>
-                  <p>{item.proof}</p>
-                  <small>{t.labels.replaceWith}: {item.needed}</small>
-                </div>
-              </article>
-            ))}
+        <section className="character-section" id="character">
+          <img src="./assets/hero-human-ai.png" alt="AI workflow studio" /><div className="character-overlay" />
+          <div className="section character-content"><SectionHeader kicker={t.character.kicker} title={t.character.title} /><div className="character-copy"><blockquote>{t.character.quote}</blockquote><p>{t.character.body}</p></div><div className="principle-grid">{t.character.principles.map((principle, index) => <article key={principle.title}><span>{String(index + 1).padStart(2, '0')}</span><h3>{principle.title}</h3><p>{principle.detail}</p></article>)}</div></div>
+        </section>
+
+        <section className="section timeline-section" id="timeline">
+          <SectionHeader kicker={t.timeline.kicker} title={t.timeline.title} />
+          <div className="timeline-layout">
+            <div className="timeline-list">{t.timeline.items.map((item) => <article key={item.date}><time>{item.date}</time><div><h3>{item.title}</h3><p>{item.detail}</p></div><span>{item.tag}</span></article>)}</div>
+            <aside className="stack-panel"><span className="section-kicker">CAPABILITY STACK</span><h3>{t.timeline.stackTitle}</h3>{t.timeline.stack.map(([group, items]) => <div className="stack-group" key={group}><h4>{group}</h4><div>{items.map((item) => <span key={item}>{item}</span>)}</div></div>)}</aside>
           </div>
         </section>
 
-        <section className="skills section" id="section-4">
-          <span className="section-kicker">05 / CAPABILITY STACK</span>
-          <h2>{t.skills.title}</h2>
-          <div className="skill-grid">
-            {t.skills.groups.map(([title, items]) => (
-              <article key={title}>
-                <h3>{title}</h3>
-                <div>{items.map((item) => <span key={item}>{item}</span>)}</div>
-              </article>
-            ))}
-          </div>
-        </section>
-
-        <section className="contact section" id="section-5">
-          <img src="./assets/contact-human-ai.png" alt="" />
-          <div className="contact-overlay" />
-          <div className="contact-content">
-            <span className="section-kicker">06 / CONTACT</span>
-            <h2>{t.contact.title}</h2>
-            <p>{t.contact.body}</p>
-            <div className="contact-links">
-              {contacts.map((contact) => (
-                <a key={contact.label} href={contact.href} target="_blank" rel="noreferrer">{contact.label}</a>
-              ))}
-            </div>
-          </div>
+        <section className="contact" id="contact">
+          <img src="./assets/contact-human-ai.png" alt="Quiet Japanese workspace at night" /><div className="contact-overlay" />
+          <div className="contact-inner"><span className="section-kicker">{t.contact.kicker}</span><h2>{t.contact.title}</h2><p>{t.contact.body}</p><div className="contact-links"><a href={links.email}>{t.contact.email}<span>↗</span></a><a href={links.github} target="_blank" rel="noreferrer">{t.contact.github}<span>↗</span></a><a href={links.tracker} target="_blank" rel="noreferrer">{t.contact.tracker}<span>↗</span></a><a href={links.phone}>{t.contact.phone}<span>↗</span></a></div><small>{t.contact.note}</small></div>
         </section>
       </main>
+
+      <footer><div><strong>LONG YUJIE / 龙裕杰</strong><span>© 2026</span></div><p>{t.disclaimer}</p></footer>
     </div>
   )
 }
 
-createRoot(document.getElementById('root')).render(
-  <React.StrictMode>
-    <App />
-  </React.StrictMode>,
-)
+createRoot(document.getElementById('root')).render(<React.StrictMode><App /></React.StrictMode>)
