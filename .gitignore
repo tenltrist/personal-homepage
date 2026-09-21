@@ -6,3 +6,5 @@ pets/
 create_resume.py
 create_resume_pdf.py
 *.log
+public/design/
+public/design-board.html
